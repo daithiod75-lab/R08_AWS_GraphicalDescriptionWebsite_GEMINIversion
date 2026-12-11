@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="ja" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph English Master | グラフ英語説明学習アプリ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-report, #printable-report * {
+                visibility: visible;
+            }
+            #printable-report {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 font-sans antialiased flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-indigo-700 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 p-2.5 rounded-xl shadow-inner text-indigo-200">
+                    <i class="fa-solid fa-chart-line text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight" id="app-title">Graph English Master</h1>
+                    <p class="text-xs text-indigo-200" id="app-subtitle">英語でグラフや表を説明するスキルをマスターしよう</p>
+                </div>
+            </div>
+            
+            <!-- Language Switcher & Quick Stats -->
+            <div class="flex items-center space-x-4 mt-2 sm:mt-0">
+                <div class="bg-indigo-800/80 p-1 rounded-lg flex space-x-1 border border-indigo-600">
+                    <button onclick="setLanguage('ja')" id="lang-ja-btn" class="px-3 py-1 text-xs font-medium rounded-md transition-all bg-white text-indigo-900 shadow">日本語</button>
+                    <button onclick="setLanguage('en')" id="lang-en-btn" class="px-3 py-1 text-xs font-medium rounded-md transition-all text-indigo-200 hover:text-white">English</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <nav class="bg-indigo-800 border-t border-indigo-600">
+            <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto space-x-2 sm:space-x-6 py-2 scrollbar-none">
+                <button onclick="switchTab('intro')" class="tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-indigo-900 text-white flex items-center space-x-2" data-tab="intro">
+                    <i class="fa-solid fa-book-open"></i> <span class="tab-text-intro">1. 基礎・構成 (Intro & Structure)</span>
+                </button>
+                <button onclick="switchTab('vocab')" class="tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-700 hover:text-white flex items-center space-x-2" data-tab="vocab">
+                    <i class="fa-solid fa-book"></i> <span class="tab-text-vocab">2. 語彙・表現集 (Vocabulary)</span>
+                </button>
+                <button onclick="switchTab('samples')" class="tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-700 hover:text-white flex items-center space-x-2" data-tab="samples">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> <span class="tab-text-samples">3. サンプル論文分析 (Sample Analysis)</span>
+                </button>
+                <button onclick="switchTab('practice')" class="tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-700 hover:text-white flex items-center space-x-2" data-tab="practice">
+                    <i class="fa-solid fa-pen-nib"></i> <span class="tab-text-practice">4. 実践ライティング＆AI分析 (Practice & AI)</span>
+                </button>
+                <button onclick="switchTab('quiz')" class="tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-700 hover:text-white flex items-center space-x-2" data-tab="quiz">
+                    <i class="fa-solid fa-brain"></i> <span class="tab-text-quiz">5. 語彙クイズ (Quiz)</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 overflow-y-auto">
+
+        <!-- ==================== TAB 1: INTRO & STRUCTURE ==================== -->
+        <section id="tab-intro" class="tab-content space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">Unit 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="intro_heading">グラフや表を英語で説明するスキル</h2>
+                    <p class="text-slate-600 mt-1" data-i18n="intro_sub">具体的な数字をわかりやすく伝えるためのパターンとフレーズを学びましょう。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100 p-5 rounded-xl shadow-sm">
+                        <div class="text-blue-600 text-2xl mb-3"><i class="fa-solid fa-chart-scatter"></i></div>
+                        <h3 class="font-bold text-slate-900">Scatter Diagram</h3>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="type_scatter">特性Aと特性Bの相関関係を示す散布図</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-5 rounded-xl shadow-sm">
+                        <div class="text-emerald-600 text-2xl mb-3"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3 class="font-bold text-slate-900">Line Chart</h3>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="type_line">時間の経過に伴う推移を表す折れ線グラフ</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-100 p-5 rounded-xl shadow-sm">
+                        <div class="text-amber-600 text-2xl mb-3"><i class="fa-solid fa-chart-column"></i></div>
+                        <h3 class="font-bold text-slate-900">Bar Chart</h3>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="type_bar">項目別の数量を比較する棒グラフ</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 p-5 rounded-xl shadow-sm">
+                        <div class="text-purple-600 text-2xl mb-3"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3 class="font-bold text-slate-900">Pie Chart</h3>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="type_pie">全体に対する割合やシェアを示す円グラフ</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center">
+                        <i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i> <span data-i18n="key_term_title">重要な専門用語: 「Figure」</span>
+                    </h3>
+                    <p class="text-slate-700 text-sm leading-relaxed" data-i18n="key_term_desc">
+                        グラフと説明がセットになっているものは英語で <strong>「Figure」</strong> と呼びます。論文やレポートでは「Figure No. 1」のように番号をつけて参照します。
+                    </p>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-900 mb-4" data-i18n="structure_heading">グラフを説明する文書の基本構成 (4ステップ)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="border-l-4 border-indigo-600 bg-white p-4 rounded-r-xl shadow-sm border border-slate-100">
+                        <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded">Step 1</span>
+                        <h4 class="font-bold text-slate-900 mt-1" data-i18n="step1_title">グラフデータの指示・位置づけ</h4>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="step1_desc">グラフの種類、どのような情報（期間・対象・変数）を示しているかを紹介する。</p>
+                    </div>
+                    <div class="border-l-4 border-blue-600 bg-white p-4 rounded-r-xl shadow-sm border border-slate-100">
+                        <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-0.5 rounded">Step 2</span>
+                        <h4 class="font-bold text-slate-900 mt-1" data-i18n="step2_title">データ概要・特筆点</h4>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="step2_desc">数値の変動、最高・最低値、特筆すべき変化や背景（詳細）を細かく読み取る。</p>
+                    </div>
+                    <div class="border-l-4 border-teal-600 bg-white p-4 rounded-r-xl shadow-sm border border-slate-100">
+                        <span class="text-xs font-bold bg-teal-100 text-teal-700 px-2 py-0.5 rounded">Step 3</span>
+                        <h4 class="font-bold text-slate-900 mt-1" data-i18n="step3_title">データの解釈</h4>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="step3_desc">現在の状況や、データが示唆する将来への影響について言及する。</p>
+                    </div>
+                    <div class="border-l-4 border-purple-600 bg-white p-4 rounded-r-xl shadow-sm border border-slate-100">
+                        <span class="text-xs font-bold bg-purple-100 text-purple-700 px-2 py-0.5 rounded">Step 4</span>
+                        <h4 class="font-bold text-slate-900 mt-1" data-i18n="step4_title">結論・自分の意見</h4>
+                        <p class="text-xs text-slate-600 mt-1" data-i18n="step4_desc">「To sum up」などで全体を要約し、自分の解釈や結論を述べる。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: VOCABULARY ==================== -->
+        <section id="tab-vocab" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-4 mb-6 gap-4">
+                    <div>
+                        <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">Unit 2</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="vocab_heading">グラフ描写・増減の重要英語フレーズ</h2>
+                        <p class="text-slate-600 mt-1" data-i18n="vocab_sub">グラフの説明に頻出する動詞、副詞、接続詞を品詞別にマスターしましょう。</p>
+                    </div>
+                    <div class="w-full sm:w-auto">
+                        <input type="text" id="vocab-search" placeholder="キーワード検索 (Search)..." onkeyup="filterVocab()" class="w-full sm:w-64 px-4 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse" id="vocab-table">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider font-semibold">
+                                <th class="p-3 rounded-l-lg">日本語 (Japanese)</th>
+                                <th class="p-3">英語表現 (English)</th>
+                                <th class="p-3 rounded-r-lg">品詞 (Part of Speech)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-sm text-slate-700" id="vocab-tbody">
+                            <!-- Populated dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: SAMPLE ANALYSIS ==================== -->
+        <section id="tab-samples" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">Unit 3</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="samples_heading">サンプルグラフ説明エッセイの徹底分析</h2>
+                    <p class="text-slate-600 mt-1" data-i18n="samples_sub">模範的なエッセイをテンプレートとして学び、文章構成やフレーズの使い方を確認します。</p>
+                </div>
+
+                <!-- Sample Selector Tabs -->
+                <div class="flex flex-wrap gap-2 mb-6" id="sample-tabs">
+                    <button onclick="selectSample(0)" class="sample-btn px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all" data-index="0">Figure 1: % English Speakers in Hitachi</button>
+                    <button onclick="selectSample(1)" class="sample-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all" data-index="1">Figure 2: Chinese Restaurants in Hitachi</button>
+                    <button onclick="selectSample(2)" class="sample-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all" data-index="2">Figure 3: Landlines in Hitachi</button>
+                </div>
+
+                <!-- Sample Display Area -->
+            <div id="sample-container" class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2" id="sample-title">Figure No. 1</h3>
+                    <p class="text-xs text-slate-500 mb-4" id="sample-desc">Hitachi City Area English Speakers (2011-2024)</p>
+                    
+                    <!-- Faithful Graph Canvas Display -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-4">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-indigo-600 uppercase flex items-center">
+                                <i class="fa-solid fa-chart-line mr-1.5"></i> Graph Visualization
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono">Source: Curriculum Document</span>
+                        </div>
+                        <div class="relative w-full h-64 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center p-2">
+                            <canvas id="sample-graph-canvas" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-indigo-600 uppercase" data-i18n="english_text_label">英語本文 (English Essay)</span>
+                            <button onclick="toggleSampleTranslation()" class="text-xs bg-indigo-50 text-indigo-700 hover:bg-indigo-100 px-3 py-1 rounded-md font-medium transition-colors">
+                                <i class="fa-solid fa-language mr-1"></i> <span id="trans-toggle-text">日本語訳を表示する</span>
+                            </button>
+                        </div>
+                        <!-- Step Legend -->
+                        <div class="flex flex-wrap gap-1.5 mb-3 text-[11px] font-semibold">
+                            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 border border-indigo-200">Step 1: Introduction</span>
+                            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">Step 2: Key Features</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 border border-teal-200">Step 3: Interpretation</span>
+                            <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-200">Step 4: Conclusion</span>
+                        </div>
+                        <div class="text-sm font-serif leading-relaxed text-slate-800 bg-slate-50 p-4 rounded-lg border border-slate-100 space-y-2.5" id="sample-english-text">
+                            Loading...
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl hidden space-y-2" id="sample-translation-box">
+                        <h4 class="text-xs font-bold text-indigo-900 uppercase mb-1" data-i18n="japanese_trans_label">日本語訳 (Japanese Translation)</h4>
+                        <div class="text-xs text-indigo-950 leading-relaxed font-sans space-y-2" id="sample-japanese-text">
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center">
+                        <i class="fa-solid fa-clipboard-check text-indigo-600 mr-2"></i> <span data-i18n="breakdown_title">構成要素と重要表現の解説</span>
+                    </h3>
+                    <div id="sample-breakdown-list" class="space-y-3">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: PRACTICE & AI ANALYSIS ==================== -->
+        <section id="tab-practice" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">Unit 4</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2" data-i18n="practice_heading">実践ライティング＆エッセイ自動分析</h2>
+                    <p class="text-slate-600 mt-1" data-i18n="practice_sub">課題のグラフを選択し、英語で説明エッセイを書いてみましょう。分析ボタンで瞬時に評価レポートが生成されます。</p>
+                </div>
+
+                <!-- Graph Selection for Writing -->
+                <div class="mb-6">
+                    <label class="block text-sm font-bold text-slate-700 mb-2" data-i18n="select_prompt_graph">説明するグラフの選択 (Select Practice Graph):</label>
+                    <select id="practice-graph-select" onchange="loadPracticePrompt()" class="w-full px-4 py-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-medium">
+                        <option value="0">1. The Effect of Age on Second Language Learning Ability (Kuhl, 2010)</option>
+                        <option value="1">2. Population Distribution in Japan Between 1898 and 1995</option>
+                        <option value="2">3. The Effect of Ethylene Glycol Concentration on Subtilisin Activity</option>
+                    </select>
+                </div>
+
+                <!-- Prompt Details Card -->
+                <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl mb-6">
+                    <h3 class="font-bold text-slate-900 text-base mb-1" id="practice-prompt-title">Graph Title</h3>
+                    <p class="text-xs text-slate-600 mb-4" id="practice-prompt-desc">Prompt description...</p>
+                    
+                    <!-- Dynamic Interactive Graph Canvas for Selected Practice Prompt -->
+                    <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 mb-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-indigo-600 uppercase flex items-center">
+                                <i class="fa-solid fa-chart-area mr-1.5"></i> <span data-i18n="practice_graph_label">Practice Graph Diagram</span>
+                            </span>
+                            <span class="text-xs text-slate-400 font-mono" id="practice-chart-type-badge">Line / Bar / Curve Chart</span>
+                        </div>
+                        <div class="relative w-full h-64 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-center p-2">
+                            <canvas id="practice-graph-canvas" class="w-full h-full"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2" id="practice-hints">
+                        <!-- Hints tags -->
+                    </div>
+                </div>
+
+                <!-- Writing Textarea -->
+                <div class="mb-6">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="text-sm font-bold text-slate-700" data-i18n="your_essay_label">あなたの英語エッセイ (Your Essay):</label>
+                        <div class="text-xs text-slate-500 font-medium">
+                            <span id="word-count">0</span> <span data-i18n="words_count_suffix">words</span> | 
+                            <span id="char-count">0</span> <span data-i18n="chars_count_suffix">chars</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Phrase Helper Toolbar -->
+                    <div class="flex flex-wrap gap-2 mb-2 bg-slate-100 p-2 rounded-lg border border-slate-200 text-xs">
+                        <span class="text-slate-500 font-bold self-center mr-1" data-i18n="insert_phrase">フレーズ挿入:</span>
+                        <button onclick="insertPhrase('The given graph shows ')" class="bg-white hover:bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded border border-slate-300 transition-colors">The given graph shows...</button>
+                        <button onclick="insertPhrase('increased rapidly by ')" class="bg-white hover:bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded border border-slate-300 transition-colors">increased rapidly</button>
+                        <button onclick="insertPhrase('dropped significantly from ')" class="bg-white hover:bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded border border-slate-300 transition-colors">dropped significantly</button>
+                        <button onclick="insertPhrase('remained constant / stable ')" class="bg-white hover:bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded border border-slate-300 transition-colors">remained constant</button>
+                        <button onclick="insertPhrase('To sum up, ')" class="bg-white hover:bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded border border-slate-300 transition-colors">To sum up,</button>
+                    </div>
+
+                    <textarea id="essay-textarea" rows="8" oninput="updateWordCount()" placeholder="Type your English essay here using graph description patterns..." class="w-full p-4 text-sm font-serif border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 leading-relaxed"></textarea>
+                </div>
+
+                <!-- Analyze Button -->
+                <div class="flex flex-wrap gap-4 items-center justify-between">
+                    <button onclick="analyzeEssay()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all flex items-center space-x-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span data-i18n="analyze_btn">Essay Analysis & Advice (文章分析＆アドバイス)</span>
+                    </button>
+                    <button onclick="clearEssay()" class="text-slate-500 hover:text-slate-700 text-sm font-medium">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> <span data-i18n="clear_btn">リセット (Clear)</span>
+                    </button>
+                </div>
+
+                <!-- Analysis Report Section (Hidden initially) -->
+                <div id="analysis-report-container" class="mt-8 hidden border-t-2 border-dashed border-slate-200 pt-8">
+                    <div id="printable-report" class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+                        <div class="flex justify-between items-start border-b border-slate-200 pb-4">
+                            <div>
+                                <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest bg-indigo-100 px-3 py-1 rounded-full" data-i18n="report_badge">AI Essay Analysis Report</span>
+                                <h3 class="text-xl font-bold text-slate-900 mt-2" data-i18n="report_title">グラフ説明エッセイ 診断・アドバイス結果</h3>
+                                <p class="text-xs text-slate-500 mt-0.5" id="report-timestamp">Generated on: 2026-03-30</p>
+                            </div>
+                            <!-- PDF Save & Print Button -->
+                            <button onclick="saveReportAsPDF()" class="no-print bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl shadow transition-all flex items-center space-x-2 text-sm">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span data-i18n="pdf_btn">PDF保存・印刷</span>
+                            </button>
+                        </div>
+
+                        <!-- Score & Stats Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+                                <span class="text-xs text-slate-500 block font-medium" data-i18n="score_label">総合評価スコア (Score)</span>
+                                <span class="text-3xl font-extrabold text-indigo-600" id="report-score">85</span><span class="text-slate-400 text-sm">/100</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+                                <span class="text-xs text-slate-500 block font-medium" data-i18n="words_label">単語数 (Word Count)</span>
+                                <span class="text-2xl font-bold text-slate-800" id="report-words">0</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+                                <span class="text-xs text-slate-500 block font-medium" data-i18n="structure_check_label">構成チェック (Structure)</span>
+                                <span class="text-sm font-bold text-emerald-600 mt-1 block" id="report-structure-status">Complete (4/4)</span>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 text-center shadow-sm">
+                                <span class="text-xs text-slate-500 block font-medium" data-i18n="vocabulary_variety_label">語彙多様性 (Vocabulary)</span>
+                                <span class="text-sm font-bold text-blue-600 mt-1 block" id="report-vocab-status">Good (Rich Verbs)</span>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Feedback -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center text-indigo-700">
+                                    <i class="fa-solid fa-list-check mr-2"></i> <span data-i18n="structure_analysis_title">構成要素の分析 (Structure Breakdown)</span>
+                                </h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-700" id="report-structure-feedback">
+                                    <!-- Populated -->
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2 flex items-center text-emerald-700">
+                                    <i class="fa-solid fa-comment-dots mr-2"></i> <span data-i18n="advice_title">改善のためのアドバイス・フレーズ提案 (Constructive Advice)</span>
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed" id="report-advice-text">
+                                    Advice goes here...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: QUIZ ==================== -->
+        <section id="tab-quiz" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-2xl mx-auto">
+                <div class="border-b border-slate-100 pb-4 mb-6 text-center">
+                    <span class="text-xs font-semibold text-indigo-600 uppercase tracking-wider bg-indigo-50 px-3 py-1 rounded-full">Unit 5</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-2" data-i18n="quiz_heading">グラフ英語 語彙・表現力クイズ</h2>
+                    <p class="text-xs text-slate-600 mt-1" data-i18n="quiz_sub">学習した表現やフレーズを確認してみましょう。</p>
+                </div>
+
+                <div id="quiz-card" class="space-y-6">
+                    <div class="flex justify-between text-xs font-semibold text-slate-500">
+                        <span id="quiz-progress">Question 1 of 5</span>
+                        <span id="quiz-score-tracker">Score: 0</span>
+                    </div>
+
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 text-center">
+                        <h3 class="text-lg font-bold text-slate-900" id="quiz-question-text">Question goes here</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-3" id="quiz-options">
+                        <!-- Options generated by JS -->
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden p-4 rounded-xl text-center text-sm font-medium"></div>
+
+                    <div class="text-center">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-all shadow">
+                            <span data-i18n="next_question">次の問題へ (Next)</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Complete Screen -->
+                <div id="quiz-complete" class="hidden text-center space-y-4 py-8">
+                    <div class="text-5xl text-amber-500"><i class="fa-solid fa-trophy"></i></div>
+                    <h3 class="text-2xl font-bold text-slate-900" data-i18n="quiz_complete_title">クイズ完了！お疲れ様でした！</h3>
+                    <p class="text-sm text-slate-600" id="quiz-final-score">Your score: 5 / 5</p>
+                    <button onclick="restartQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl text-sm transition-all shadow">
+                        <span data-i18n="retry_quiz">もう一度挑戦する (Retry)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500 no-print">
+        <p>Graph English Master App — Based on R08 グラフや表を英語で説明 2学年 GSAWS Curriculum</p>
+    </footer>
+
+    <!-- Custom Notification Modal -->
+    <div id="modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 text-center space-y-4">
+            <div id="modal-icon" class="text-3xl text-indigo-600"><i class="fa-solid fa-circle-info"></i></div>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900">Notice</h3>
+            <p id="modal-message" class="text-sm text-slate-600">Message goes here.</p>
+            <button onclick="closeModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded-xl text-sm transition-all shadow">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // --- State & Localization Dictionary ---
+        let currentLang = 'ja';
+
+        const i18n = {
+            ja: {
+                app_title: "Graph English Master",
+                app_subtitle: "英語でグラフや表を説明するスキルをマスターしよう",
+                type_scatter: "特性Aと特性Bの相関関係を示す散布図",
+                type_line: "時間の経過に伴う推移を表す折れ線グラフ",
+                type_bar: "項目別の数量を比較する棒グラフ",
+                type_pie: "全体に対する割合やシェアを示す円グラフ",
+                key_term_title: "重要な専門用語: 「Figure」",
+                key_term_desc: "グラフと説明がセットになっているものは英語で <strong>「Figure」</strong> と呼びます。論文やレポートでは「Figure No. 1」のように番号をつけて参照します。",
+                structure_heading: "グラフを説明する文書の基本構成 (4ステップ)",
+                step1_title: "グラフデータの指示・位置づけ",
+                step1_desc: "グラフの種類、どのような情報（期間・対象・変数）を示しているかを紹介する。",
+                step2_title: "データ概要・特筆点",
+                step2_desc: "数値の変動、最高・最低値、特筆すべき変化や背景（詳細）を細かく読み取る。",
+                step3_title: "データの解釈",
+                step3_desc: "現在の状況や、データが示唆する将来への影響について言及する。",
+                step4_title: "結論・自分の意見",
+                step4_desc: "「To sum up」などで全体を要約し、自分の解釈や結論を述べる。",
+                vocab_heading: "グラフ描写・増減の重要英語フレーズ",
+                vocab_sub: "グラフの説明に頻出する動詞、副詞、接続詞を品詞別にマスターしましょう。",
+                samples_heading: "サンプルグラフ説明エッセイの徹底分析",
+                samples_sub: "模範的なエッセイをテンプレートとして学び、文章構成やフレーズの使い方を確認します。",
+                english_text_label: "英語本文 (English Essay)",
+                japanese_trans_label: "日本語訳 (Japanese Translation)",
+                breakdown_title: "構成要素と重要表現の解説",
+                practice_heading: "実践ライティング＆エッセイ自動分析",
+                practice_sub: "課題のグラフを選択し、英語で説明エッセイを書いてみましょう。分析ボタンで瞬時に評価レポートが生成されます。",
+                select_prompt_graph: "説明するグラフの選択 (Select Practice Graph):",
+                your_essay_label: "あなたの英語エッセイ (Your Essay):",
+                words_count_suffix: "words",
+                chars_count_suffix: "chars",
+                insert_phrase: "フレーズ挿入:",
+                analyze_btn: "Essay Analysis & Advice (文章分析＆アドバイス)",
+                clear_btn: "リセット (Clear)",
+                report_badge: "AI Essay Analysis Report",
+                report_title: "グラフ説明エッセイ 診断・アドバイス結果",
+                pdf_btn: "PDF保存・印刷",
+                score_label: "総合評価スコア (Score)",
+                words_label: "単語数 (Word Count)",
+                structure_check_label: "構成チェック (Structure)",
+                vocabulary_variety_label: "語彙多様性 (Vocabulary)",
+                structure_analysis_title: "構成要素の分析 (Structure Breakdown)",
+                advice_title: "改善のためのアドバイス・フレーズ提案 (Constructive Advice)",
+                quiz_heading: "グラフ英語 語彙・表現力クイズ",
+                quiz_sub: "学習した表現やフレーズを確認してみましょう。",
+                next_question: "次の問題へ (Next)",
+                quiz_complete_title: "クイズ完了！お疲れ様でした！",
+                retry_quiz: "もう一度挑戦する (Retry)",
+                trans_toggle_text: "日本語訳を表示する",
+                trans_hide_text: "日本語訳を隠す"
+            },
+            en: {
+                app_title: "Graph English Master",
+                app_subtitle: "Master the skills to describe and explain graphs & tables in English",
+                type_scatter: "Scatter diagram showing correlation between Feature A and B",
+                type_line: "Line chart showing trends over a period of time",
+                type_bar: "Bar chart comparing quantities across categories",
+                type_pie: "Pie chart showing shares and percentages of a total",
+                key_term_title: "Key Term: \"Figure\"",
+                key_term_desc: "A graph paired with its explanation is called a <strong>\"Figure\"</strong>. In reports and papers, they are referenced as \"Figure No. 1\".",
+                structure_heading: "Basic Structure of Graph Description Essays (4 Steps)",
+                step1_title: "Introduction of Data & Positioning",
+                step1_desc: "Introduce the graph type, topic, period, and what information is depicted.",
+                step2_title: "Overview & Key Features",
+                step2_desc: "Read fluctuations, peak/minimum values, and notable changes or background details.",
+                step3_title: "Interpretation of Data",
+                step3_desc: "Discuss current status and implications or future impact indicated by the data.",
+                step4_title: "Conclusion & Opinion",
+                step4_desc: "Summarize using phrases like \"To sum up\" and state personal interpretation or conclusions.",
+                vocab_heading: "Key English Phrases for Graphs & Trends",
+                vocab_sub: "Master essential verbs, adverbs, and connectors frequently used in graph descriptions by part of speech.",
+                samples_heading: "In-Depth Sample Essay Analysis",
+                samples_sub: "Study model essays as templates and review essay structures and phrase usage.",
+                english_text_label: "English Text",
+                japanese_trans_label: "Japanese Translation",
+                breakdown_title: "Structural Breakdown & Key Expressions",
+                practice_heading: "Interactive Writing & AI Analysis",
+                practice_sub: "Select a graph prompt, write your description essay, and instantly generate an evaluation report.",
+                select_prompt_graph: "Select Practice Graph:",
+                your_essay_label: "Your English Essay:",
+                practice_graph_label: "Practice Graph Diagram",
+                words_count_suffix: "words",
+                chars_count_suffix: "chars",
+                insert_phrase: "Insert Phrase:",
+                analyze_btn: "Essay Analysis & Advice",
+                clear_btn: "Clear",
+                report_badge: "AI Essay Analysis Report",
+                report_title: "Graph Essay Diagnosis & Advice Report",
+                pdf_btn: "Save PDF / Print",
+                score_label: "Overall Score",
+                words_label: "Word Count",
+                structure_check_label: "Structure Check",
+                vocabulary_variety_label: "Vocabulary Variety",
+                structure_analysis_title: "Structure Analysis Breakdown",
+                advice_title: "Constructive Advice & Phrase Suggestions",
+                quiz_heading: "Graph English Vocabulary & Expression Quiz",
+                quiz_sub: "Test your knowledge of essential vocabulary and phrases.",
+                next_question: "Next Question",
+                quiz_complete_title: "Quiz Completed! Great Job!",
+                retry_quiz: "Retry Quiz",
+                trans_toggle_text: "Show Japanese Translation",
+                trans_hide_text: "Hide Japanese Translation"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.getElementById('lang-ja-btn').className = lang === 'ja' ? 'px-3 py-1 text-xs font-medium rounded-md transition-all bg-white text-indigo-900 shadow' : 'px-3 py-1 text-xs font-medium rounded-md transition-all text-indigo-200 hover:text-white';
+            document.getElementById('lang-en-btn').className = lang === 'en' ? 'px-3 py-1 text-xs font-medium rounded-md transition-all bg-white text-indigo-900 shadow' : 'px-3 py-1 text-xs font-medium rounded-md transition-all text-indigo-200 hover:text-white';
+
+            // Update UI elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key]) {
+                    el.innerHTML = i18n[lang][key];
+                }
+            });
+
+            // Re-render vocab and samples
+            renderVocabTable();
+            renderSample(currentSampleIndex);
+            loadPracticePrompt();
+        }
+
+        // --- Tab Switching ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors text-indigo-200 hover:bg-indigo-700 hover:text-white flex items-center space-x-2";
+            });
+
+            document.getElementById('tab-' + tabId).classList.remove('hidden');
+            const activeBtn = document.querySelector(`[data-tab="${tabId}"]`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn whitespace-nowrap px-3 py-2 rounded-lg text-sm font-medium transition-colors bg-indigo-900 text-white flex items-center space-x-2";
+            }
+        }
+
+        // --- Vocabulary Data & Filter ---
+        const vocabData = [
+            { jp: "そのグラフは…", en: "the given graph / the line graph / the shown graph", pos: "名詞 (Noun)" },
+            { jp: "〜を表している", en: "show / depict / express / describe / illustrate", pos: "動詞 (Verb)" },
+            { jp: "増加する", en: "increase / rise / go up / jump / climb / grow / soar", pos: "動詞 (Verb)" },
+            { jp: "増加", en: "an increase / a rise / a growth / a jump / a climb", pos: "名詞 (Noun)" },
+            { jp: "減少する", en: "decrease / fall / decline / drop / reduce / go down", pos: "動詞 (Verb)" },
+            { jp: "減少", en: "a decrease / a fall / a decline / a drop / a reduction", pos: "名詞 (Noun)" },
+            { jp: "頂点に達する", en: "reach one's peak / hit one's peak", pos: "熟語 (Idiom)" },
+            { jp: "一定である、変化しない", en: "remain stable / remain unchanged / remain constant / stay constant", pos: "熟語 (Idiom)" },
+            { jp: "〜を安定させる", en: "stabilize / stagnate", pos: "動詞 (Verb)" },
+            { jp: "急速に", en: "dramatically / rapidly / sharply / significantly / considerably", pos: "副詞 (Adverb)" },
+            { jp: "急速な、かなりの", en: "dramatic / rapid / sharp / significant / considerable", pos: "形容詞 (Adjective)" },
+            { jp: "ほどよく、徐々に", en: "moderately / gradually / slowly / steadily", pos: "副詞 (Adverb)" },
+            { jp: "わずかに、ゆっくりと", en: "slightly / slowly / mildly", pos: "副詞 (Adverb)" },
+            { jp: "とても、非常に", en: "extremely / crucially / extraordinarily / highly / hugely", pos: "副詞 (Adverb)" },
+            { jp: "約〜、だいたい〜", en: "approximately / roughly / almost / nearly / around", pos: "副詞 (Adverb)" },
+            { jp: "~の間", en: "during / for / over", pos: "前置詞 (Preposition)" },
+            { jp: "AからBまで、間", en: "from A to B / between A and B", pos: "熟語 (Idiom)" },
+            { jp: "~まで", en: "until / till", pos: "接続詞・前置詞" },
+            { jp: "~現在", en: "as of...", pos: "熟語 (Idiom)" },
+            { jp: "~の差で、〜だけ", en: "by...", pos: "前置詞 (Preposition)" },
+            { jp: "(SがVする)けれども", en: "though S + V... / although S + V...", pos: "接続詞 (Conjunction)" },
+            { jp: "(SがVする)ので", en: "since S + V...", pos: "接続詞 (Conjunction)" },
+            { jp: "要約すると、結論を言うと", en: "to sum up / in short / overall / in general / in conclusion", pos: "熟語 (Idiom)" },
+            { jp: "2倍になる / 3倍になる", en: "double / triple", pos: "動詞 (Verb)" },
+            { jp: "平均 / 最大 / 最小", en: "average / maximum / minimum", pos: "名詞 (Noun)" }
+        ];
+
+        function renderVocabTable() {
+            const tbody = document.getElementById('vocab-tbody');
+            tbody.innerHTML = '';
+            vocabData.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-900">${item.jp}</td>
+                    <td class="p-3 font-mono text-indigo-700">${item.en}</td>
+                    <td class="p-3"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-medium">${item.pos}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function filterVocab() {
+            const query = document.getElementById('vocab-search').value.toLowerCase();
+            const tbody = document.getElementById('vocab-tbody');
+            tbody.innerHTML = '';
+            const filtered = vocabData.filter(item => 
+                item.jp.toLowerCase().includes(query) || 
+                item.en.toLowerCase().includes(query) || 
+                item.pos.toLowerCase().includes(query)
+            );
+            filtered.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors";
+                tr.innerHTML = `
+                    <td class="p-3 font-semibold text-slate-900">${item.jp}</td>
+                    <td class="p-3 font-mono text-indigo-700">${item.en}</td>
+                    <td class="p-3"><span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-medium">${item.pos}</span></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // --- Sample Essay Data ---
+        let currentSampleIndex = 0;
+        const samples = [
+            {
+                title: "Figure No. 1: % English Speakers in Hitachi (2011-2024)",
+                desc: "Hitachi City Area English Speakers Analysis",
+                type: "line",
+                data: {
+                    labels: ['2011', '2012', '2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
+                    values: [15, 12, 9, 12, 14, 12.7, 12.8, 13.4, 14, 13.8, 11, 9, 6, 4],
+                    yMin: 0, yMax: 16, yStep: 2,
+                    title: "% English Speakers",
+                    xLabel: "Year", yLabel: "% English Speakers"
+                },
+                englishSteps: [
+                    "The given graph expresses the variation in % of English Speakers in Hitachi city area over a 15-year period, ranging from 2011 to 2024. As can be seen, there has been a fall in this period from about 15% to around 4% of English speakers.",
+                    "However, the decrease in English speakers in the city has not been gradual, but has shown periods of decrease, periods of relative stability, and more recently, sharp decrease. After 2011, the percentage dropped by 6% points to around 9%. From 2013 through to 2020, there was a gradual increase to pre-earthquake levels of English speakers with the percentage remaining stable for almost 6 years. However, since 2020, there has been a steady decrease “year-on-year”, such that the percentage of English speakers in the city is now extremely low at only 4%.",
+                    "This drop immediately following 2011 may be due to people moving elsewhere after the earthquake in 2011. Since 2020, the trend shows English comprehension is decreasing consistently despite various societal initiatives.",
+                    "To sum up, the data shows English comprehension is dangerously low in the Hitachi area in spite of government efforts to promote the language. (173 words)"
+                ],
+                japaneseSteps: [
+                    "提示されたグラフは、2011年から2024年までの15年間にわたる日立市エリアの英語話者割合の変動を表しています。ご覧のとおり、この期間中に英語話者は約15%から約4%へと減少しています。",
+                    "しかし、市内の英語話者の減少は緩やかなものではなく、減少の時期、比較的安定していた時期、そして最近では急激な減少を示しています。2011年以降、割合は6ポイント低下して約9%になりました。2013年から2020年にかけては、震災前の水準まで緩やかに増加し、その後ほぼ6年間割合は安定しました。しかし、2020年以降は「前年比で」着実な減少が続いており、市内の英語話者の割合は現在わずか4%と極めて低くなっています。",
+                    "2011年直後のこの低下は、震災後に人々が他地域へ転出したためかもしれません。2020年以降の傾向は、社会的な各種取り組みにもかかわらず、英語の理解度が継続的に低下していることを示しています。",
+                    "まとめると、政府の言語振興の努力にもかかわらず、日立エリアにおける英語の理解度は危険なほど低いことをデータは示しています。"
+                ],
+                breakdown: [
+                    { step: "Step 1 (Introduction)", style: "bg-indigo-50 border-indigo-200 text-indigo-900 badge-bg-indigo", text: "The given graph expresses the variation in % of English Speakers in Hitachi city area over a 15-year period, ranging from 2011 to 2024. As can be seen, there has been a fall in this period..." },
+                    { step: "Step 2 (Overview & Key Points)", style: "bg-blue-50 border-blue-200 text-blue-900 badge-bg-blue", text: "After 2011, the percentage dropped by 6% points to around 9%. From 2013 through to 2020, there was a gradual increase... remaining stable for almost 6 years." },
+                    { step: "Step 3 (Interpretation & Background)", style: "bg-teal-50 border-teal-200 text-teal-900 badge-bg-teal", text: "This may be due to people moving elsewhere after the earthquake in 2011... since 2020, steady decrease year-on-year." },
+                    { step: "Step 4 (Conclusion)", style: "bg-purple-50 border-purple-200 text-purple-900 badge-bg-purple", text: "To sum up, the data shows English comprehension is dangerously low in the Hitachi area in spite of government efforts." }
+                ]
+            },
+            {
+                title: "Figure No. 2: No. Chinese Restaurants in Hitachi (2000-2025)",
+                desc: "Hitachi City Chinese Restaurants Trend Analysis",
+                type: "line",
+                data: {
+                    labels: ['2000', '2005', '2010', '2015', '2020', '2025'],
+                    values: [5, 8, 16, 23, 32, 48],
+                    yMin: 0, yMax: 60, yStep: 10,
+                    title: "No. Chinese Restaurants in Hitachi",
+                    xLabel: "Year", yLabel: "Number of Restaurants"
+                },
+                englishSteps: [
+                    "The shown graph illustrates the change in number of Chinese restaurants in Hitachi city across a 25-year period.",
+                    "As the graph shows, there has been a steady increase between 2000 and 2025 from under 10 restaurants initially, to almost 50 restaurants as of January 2025. The gradual increase in popularity in the early 2000s has accelerated slightly in recent years as shown by the graph, becoming steeper between 2020 and 2025.",
+                    "The fact that there have been no dips in numbers of restaurant for this style of cuisine indicates that Chinese food has been gaining popularity over the years with a trendline which suggests that they will continue to grow in popularity.",
+                    "Overall, the upward trend is continuing, and, as of this point in time, the peak number of Chinese restaurants may not occur for some time. (141 words)"
+                ],
+                japaneseSteps: [
+                    "示されたグラフは、25年間にわたる日立市の中華料理店の数の変化を描写しています。",
+                    "グラフが示すように、2000年から2025年の間に、当初10店舗未満だったものが、2025年1月現在でほぼ50店舗へと着実に増加しています。2000年代初頭の緩やかな人気の高まりは、2020年から2025年の間にさらに急勾配になり、近年わずかに加速したことがグラフに示されています。",
+                    "この料理ジャンルの店舗数に落ち込みが一度もないという事実は、中華料理が長年にわたり人気を集めており、今後も人気が伸び続けることをトレンドラインが示唆していることを表しています。",
+                    "全体として上昇傾向は続いており、現時点では中華レストランのピーク数はしばらく訪れないかもしれません。"
+                ],
+                breakdown: [
+                    { step: "Step 1 (Introduction)", style: "bg-indigo-50 border-indigo-200 text-indigo-900", text: "The shown graph illustrates the change in number of Chinese restaurants in Hitachi city across a 25-year period." },
+                    { step: "Step 2 (Overview & Key Points)", style: "bg-blue-50 border-blue-200 text-blue-900", text: "Steady increase between 2000 and 2025 from under 10 restaurants initially, to almost 50 restaurants as of January 2025." },
+                    { step: "Step 3 (Interpretation)", style: "bg-teal-50 border-teal-200 text-teal-900", text: "No dips in numbers indicates Chinese food has been gaining popularity... accelerated slightly in recent years between 2020 and 2025." },
+                    { step: "Step 4 (Conclusion)", style: "bg-purple-50 border-purple-200 text-purple-900", text: "Overall, the upward trend is continuing, and the peak number may not occur for some time." }
+                ]
+            },
+            {
+                title: "Figure No. 3: No. of Landlines (Fixed Phones) in Hitachi (2000-2025)",
+                desc: "Hitachi City Fixed Phones Decline Analysis",
+                type: "line",
+                data: {
+                    labels: ['2000', '2005', '2010', '2015', '2020', '2025'],
+                    values: [75000, 72000, 63000, 30000, 12000, 11000],
+                    yMin: 0, yMax: 80000, yStep: 10000,
+                    title: "No. of Landlines (Fixed Phones) in Hitachi",
+                    xLabel: "Year", yLabel: "No. of Landlines"
+                },
+                englishSteps: [
+                    "The graph depicts the decline in Landline popularity in the Hitachi area from 2000 to 2025.",
+                    "In the early 2000s, the decline was mild with a reduction of 12,000 landlines across a 10-year period. However, the following 10-year period saw the number decrease dramatically from 63,000 to only 12,000 landlines by 2020. In the following five years to 2025, the number of landlines has remained almost stagnant, varying between 11,000 and 12,000 lines.",
+                    "It is speculated that the early moderate decrease in landlines was due to the rise in popularity of mobile phones whilst the dramatic decrease from 2010 onwards is due to both the popularity of smartphones and affordable internet in houses. Since the internet can be used in homes in place of phones (Skype, Zoom, SNS services), it is not surprising that landlines have become less popular.",
+                    "The relatively stable number of landlines from 2020 onwards is likely to be due to elderly people still using landlines and companies which require landlines for customer service and business communications. (170 words)"
+                ],
+                japaneseSteps: [
+                    "このグラフは、2000年から2025年までの日立地域における固定電話の人気低下を描写しています。",
+                    "2000年代初頭、減少は緩やかで、10年間で12,000回線の減少でした。しかし、次の10年間で、2020年までに63,000回線からわずか12,000回線へと劇的に減少しました。2025年までの次の5年間、固定電話の数は11,000から12,000の間で推移し、ほぼ横ばいのままとなっています。",
+                    "初期の緩やかな減少は携帯電話の人気上昇によるものであり、2010年以降の劇的な減少はスマートフォンの普及と家庭での手頃なインターネットの普及によるものと推測されます。家庭でインターネットが電話の代わりとして使えるため、固定電話の人気が落ちたことは驚くことではありません。",
+                    "2020年以降の比較的安定した固定電話の数は、依然として固定電話を使用している高齢者や、カスタマーサービスに固定電話を必要とする企業によるものと考えられます。"
+                ],
+                breakdown: [
+                    { step: "Step 1 (Introduction)", style: "bg-indigo-50 border-indigo-200 text-indigo-900", text: "The graph depicts the decline in Landline popularity in the Hitachi area from 2000 to 2025." },
+                    { step: "Step 2 (Overview & Key Points)", style: "bg-blue-50 border-blue-200 text-blue-900", text: "Early 2000s mild decline... followed by dramatic decrease from 63,000 to 12,000 by 2020... stagnant from 2020 to 2025." },
+                    { step: "Step 3 (Interpretation)", style: "bg-teal-50 border-teal-200 text-teal-900", text: "Speculated due to rise of mobile phones, smartphones, and home internet services replacing traditional calls." },
+                    { step: "Step 4 (Conclusion / Stable Phase)", style: "bg-purple-50 border-purple-200 text-purple-900", text: "Relatively stable numbers from 2020 onwards due to elderly users and business requirements." }
+                ]
+            }
+        ];
+
+        function renderGraphCanvas(graphData) {
+            const canvas = document.getElementById('sample-graph-canvas');
+            if (!canvas) return;
+
+            // Handle pixel density for crisp canvas render
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.scale(2, 2);
+            const width = rect.width;
+            const height = rect.height;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const padding = { top: 30, right: 25, bottom: 40, left: 55 };
+            const graphWidth = width - padding.left - padding.right;
+            const graphHeight = height - padding.top - padding.bottom;
+
+            // Title
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(graphData.title, width / 2, 18);
+
+            // Draw Grid & Y Axis
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px Inter, sans-serif';
+            ctx.textAlign = 'right';
+
+            const ySteps = (graphData.yMax - graphData.yMin) / graphData.yStep;
+            for (let i = 0; i <= ySteps; i++) {
+                const val = graphData.yMin + i * graphData.yStep;
+                const y = padding.top + graphHeight - (i / ySteps) * graphHeight;
+                
+                // Grid line
+                ctx.beginPath();
+                ctx.moveTo(padding.left, y);
+                ctx.lineTo(width - padding.right, y);
+                ctx.stroke();
+
+                // Y label
+                ctx.fillText(val.toLocaleString(), padding.left - 8, y + 3);
+            }
+
+            // Draw X Axis & Labels
+            const xCount = graphData.labels.length;
+            ctx.textAlign = 'center';
+            const xStepWidth = graphWidth / (xCount - 1 || 1);
+
+            for (let i = 0; i < xCount; i++) {
+                const x = padding.left + i * xStepWidth;
+                
+                // Skip some labels if too crowded
+                if (xCount > 10 && i % 2 !== 0 && i !== xCount - 1) continue;
+
+                // X label
+                ctx.fillText(graphData.labels[i], x, height - padding.bottom + 18);
+            }
+
+            // Plot Line & Points
+            ctx.beginPath();
+            ctx.strokeStyle = '#0e7490';
+            ctx.lineWidth = 2.5;
+
+            graphData.values.forEach((val, i) => {
+                const x = padding.left + i * xStepWidth;
+                const ratio = (val - graphData.yMin) / (graphData.yMax - graphData.yMin);
+                const y = padding.top + graphHeight - ratio * graphHeight;
+
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Data Points (Dots)
+            graphData.values.forEach((val, i) => {
+                const x = padding.left + i * xStepWidth;
+                const ratio = (val - graphData.yMin) / (graphData.yMax - graphData.yMin);
+                const y = padding.top + graphHeight - ratio * graphHeight;
+
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fillStyle = '#0891b2';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = '#ffffff';
+                ctx.stroke();
+            });
+        }
+
+        function renderSample(index) {
+            const sample = samples[index];
+            document.getElementById('sample-title').innerText = sample.title;
+            document.getElementById('sample-desc').innerText = sample.desc;
+
+            // Render English essay paragraphs with Step color highlights
+            const englishContainer = document.getElementById('sample-english-text');
+            const stepColors = [
+                { bg: 'bg-indigo-50/80', border: 'border-l-4 border-indigo-600', text: 'text-indigo-950', badge: 'bg-indigo-600 text-white' },
+                { bg: 'bg-blue-50/80', border: 'border-l-4 border-blue-600', text: 'text-blue-950', badge: 'bg-blue-600 text-white' },
+                { bg: 'bg-teal-50/80', border: 'border-l-4 border-teal-600', text: 'text-teal-950', badge: 'bg-teal-600 text-white' },
+                { bg: 'bg-purple-50/80', border: 'border-l-4 border-purple-600', text: 'text-purple-950', badge: 'bg-purple-600 text-white' }
+            ];
+
+            englishContainer.innerHTML = sample.englishSteps.map((paragraph, i) => `
+                <div class="p-3.5 rounded-r-xl ${stepColors[i].bg} ${stepColors[i].border} shadow-sm">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${stepColors[i].badge} mb-1.5">Step ${i+1}</span>
+                    <p class="${stepColors[i].text} leading-relaxed">${paragraph}</p>
+                </div>
+            `).join('');
+
+            // Render Japanese translation paragraphs
+            const japaneseContainer = document.getElementById('sample-japanese-text');
+            japaneseContainer.innerHTML = sample.japaneseSteps.map((paragraph, i) => `
+                <div class="p-3 rounded-r-xl ${stepColors[i].bg} ${stepColors[i].border}">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ${stepColors[i].badge} mb-1">Step ${i+1}</span>
+                    <p class="${stepColors[i].text} leading-relaxed">${paragraph}</p>
+                </div>
+            `).join('');
+
+            // Render Detailed Breakdown List with matching Step colors
+            const breakdownDiv = document.getElementById('sample-breakdown-list');
+            breakdownDiv.innerHTML = '';
+            sample.breakdown.forEach((item, i) => {
+                const div = document.createElement('div');
+                div.className = `p-4 rounded-xl border shadow-sm ${stepColors[i].bg} ${stepColors[i].border}`;
+                div.innerHTML = `
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${stepColors[i].badge}">${item.step}</span>
+                    </div>
+                    <p class="text-xs font-serif ${stepColors[i].text} mt-2 italic">"${item.text}"</p>
+                `;
+                breakdownDiv.appendChild(div);
+            });
+
+            // Render Canvas Graph
+            setTimeout(() => renderGraphCanvas(sample.data), 50);
+        }
+
+        // Handle window resize for graph canvas responsiveness
+        window.addEventListener('resize', () => {
+            if (samples[currentSampleIndex]) {
+                renderGraphCanvas(samples[currentSampleIndex].data);
+            }
+        });
+
+        function selectSample(index) {
+            currentSampleIndex = index;
+            document.querySelectorAll('.sample-btn').forEach((btn, i) => {
+                if (i === index) {
+                    btn.className = "sample-btn px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "sample-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all";
+                }
+            });
+            renderSample(index);
+        }
+
+        let isTranslationVisible = false;
+
+        function toggleSampleTranslation() {
+            isTranslationVisible = !isTranslationVisible;
+            const box = document.getElementById('sample-translation-box');
+            const toggleText = document.getElementById('trans-toggle-text');
+            if (isTranslationVisible) {
+                box.classList.remove('hidden');
+                toggleText.innerText = i18n[currentLang].trans_hide_text;
+            } else {
+                box.classList.add('hidden');
+                toggleText.innerText = i18n[currentLang].trans_toggle_text;
+            }
+        }
+
+        // --- Practice & AI Analysis ---
+        const practicePrompts = [
+            {
+                title: "1. The Effect of Age on Second Language Learning Ability (Kuhl, 2010)",
+                desc: "Describe how language learning ability changes with age of acquisition, noting high native ability up to age 7 and subsequent sharp decline towards adulthood.",
+                hints: ["The given graph illustrates...", "remain high / stable", "drop significantly", "as age increases", "To sum up"],
+                type: "line",
+                data: {
+                    title: "Age vs Language Learning Ability (Kuhl, 2010)",
+                    labels: ['Native', '3-7', '8-10', '11-15', '17-39'],
+                    values: [100, 100, 75, 50, 15],
+                    yMin: 0, yMax: 100, yStep: 25,
+                    yCustomLabels: { 0: 'Low', 100: 'High' }
+                }
+            },
+            {
+                title: "2. Population Distribution in Japan Between 1898 and 1995",
+                desc: "Describe the total population growth and the rapid expansion of the urban population share relative to total population from 1898 to 1995.",
+                hints: ["As can be seen from the bar chart...", "total population", "urban population share", "increase steadily", "overall"],
+                type: "bar_stacked",
+                data: {
+                    title: "Japan Population & Urban Share (1898-1995)",
+                    labels: ['1898', '1913', '1930', '1950', '1970', '1995'],
+                    totalPop: [45, 55, 64, 84, 104, 125],
+                    urbanPop: [5.5, 9.1, 15.4, 31.3, 75.1, 98.0]
+                }
+            },
+            {
+                title: "3. The Effect of Ethylene Glycol Concentration on Subtilisin Activity",
+                desc: "Describe enzyme stability under varying concentrations of ethylene glycol (0% to 80% EG) over 28 days.",
+                hints: ["The shown line chart depicts...", "activity level", "drop sharply to zero", "remain relatively stable", "concentration"],
+                type: "multi_line",
+                data: {
+                    title: "Subtilisin Activity over Time vs % EG",
+                    labels: ['0d', '7d', '14d', '21d', '28d'],
+                    series: [
+                        { name: '0% EG', values: [0.95, 0.0, 0.0, 0.0, 0.0], color: '#ef4444' },
+                        { name: '20% EG', values: [0.85, 0.16, 0.01, 0.01, 0.01], color: '#f97316' },
+                        { name: '60% EG', values: [0.64, 0.54, 0.59, 0.57, 0.45], color: '#3b82f6' },
+                        { name: '80% EG', values: [0.45, 0.32, 0.34, 0.37, 0.31], color: '#10b981' }
+                    ]
+                }
+            }
+        ];
+
+        function renderPracticeCanvas(prompt) {
+            const canvas = document.getElementById('practice-graph-canvas');
+            if (!canvas) return;
+
+            const rect = canvas.parentNode.getBoundingClientRect();
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.scale(2, 2);
+            const width = rect.width;
+            const height = rect.height;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const padding = { top: 30, right: 30, bottom: 40, left: 55 };
+            const graphWidth = width - padding.left - padding.right;
+            const graphHeight = height - padding.top - padding.bottom;
+
+            // Title
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 12px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(prompt.data.title, width / 2, 18);
+
+            if (prompt.type === 'line') {
+                const gData = prompt.data;
+                const ySteps = (gData.yMax - gData.yMin) / gData.yStep;
+                
+                // Grid
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px Inter, sans-serif';
+                ctx.textAlign = 'right';
+
+                for (let i = 0; i <= ySteps; i++) {
+                    const val = gData.yMin + i * gData.yStep;
+                    const y = padding.top + graphHeight - (i / ySteps) * graphHeight;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, y);
+                    ctx.lineTo(width - padding.right, y);
+                    ctx.stroke();
+
+                    const labelText = gData.yCustomLabels && gData.yCustomLabels[val] ? gData.yCustomLabels[val] : val;
+                    ctx.fillText(labelText, padding.left - 8, y + 3);
+                }
+
+                // X labels
+                const xCount = gData.labels.length;
+                ctx.textAlign = 'center';
+                const xStepWidth = graphWidth / (xCount - 1 || 1);
+
+                for (let i = 0; i < xCount; i++) {
+                    const x = padding.left + i * xStepWidth;
+                    ctx.fillText(gData.labels[i], x, height - padding.bottom + 18);
+                }
+
+                // Main Orange/Yellow Thick Curve Line (matching Kuhl graph)
+                ctx.beginPath();
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 4;
+                gData.values.forEach((val, i) => {
+                    const x = padding.left + i * xStepWidth;
+                    const y = padding.top + graphHeight - (val / 100) * graphHeight;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                });
+                ctx.stroke();
+
+                // Point dots
+                gData.values.forEach((val, i) => {
+                    const x = padding.left + i * xStepWidth;
+                    const y = padding.top + graphHeight - (val / 100) * graphHeight;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = '#1e3a8a';
+                    ctx.fill();
+                });
+
+            } else if (prompt.type === 'bar_stacked') {
+                const gData = prompt.data;
+                const maxVal = 140;
+                
+                // Grid
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px Inter, sans-serif';
+                ctx.textAlign = 'right';
+
+                for (let i = 0; i <= 4; i++) {
+                    const val = i * 35;
+                    const y = padding.top + graphHeight - (val / maxVal) * graphHeight;
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, y);
+                    ctx.lineTo(width - padding.right, y);
+                    ctx.stroke();
+                    ctx.fillText(val + 'k', padding.left - 8, y + 3);
+                }
+
+                // Draw Stacked Bars
+                const count = gData.labels.length;
+                const slotWidth = graphWidth / count;
+                const barWidth = slotWidth * 0.55;
+
+                gData.labels.forEach((label, i) => {
+                    const xCenter = padding.left + i * slotWidth + slotWidth / 2;
+                    const xLeft = xCenter - barWidth / 2;
+                    
+                    const totVal = gData.totalPop[i];
+                    const urbVal = gData.urbanPop[i];
+                    const rvalVal = totVal - urbVal;
+
+                    const totH = (totVal / maxVal) * graphHeight;
+                    const urbH = (urbVal / maxVal) * graphHeight;
+                    const rvalH = (rvalVal / maxVal) * graphHeight;
+
+                    const yBase = padding.top + graphHeight;
+
+                    // Rural / Total part (Grey)
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.fillRect(xLeft, yBase - totH, barWidth, rvalH);
+
+                    // Urban part (Dark Indigo)
+                    ctx.fillStyle = '#1e293b';
+                    ctx.fillRect(xLeft, yBase - urbH, barWidth, urbH);
+
+                    // Outline
+                    ctx.strokeStyle = '#64748b';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(xLeft, yBase - totH, barWidth, totH);
+
+                    // X Labels
+                    ctx.fillStyle = '#64748b';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(label, xCenter, height - padding.bottom + 18);
+                });
+
+                // Legend
+                ctx.fillStyle = '#cbd5e1';
+                ctx.fillRect(width - 150, 10, 10, 10);
+                ctx.fillStyle = '#1e293b';
+                ctx.fillRect(width - 80, 10, 10, 10);
+                ctx.fillStyle = '#475569';
+                ctx.font = '9px Inter, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('Total Pop.', width - 136, 18);
+                ctx.fillText('Urban Pop.', width - 66, 18);
+
+            } else if (prompt.type === 'multi_line') {
+                const gData = prompt.data;
+                
+                // Grid
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+                ctx.fillStyle = '#64748b';
+                ctx.font = '10px Inter, sans-serif';
+                ctx.textAlign = 'right';
+
+                for (let i = 0; i <= 4; i++) {
+                    const val = (i * 0.25).toFixed(2);
+                    const y = padding.top + graphHeight - (i / 4) * graphHeight;
+                    ctx.beginPath();
+                    ctx.moveTo(padding.left, y);
+                    ctx.lineTo(width - padding.right, y);
+                    ctx.stroke();
+                    ctx.fillText(val, padding.left - 8, y + 3);
+                }
+
+                // X labels
+                const xCount = gData.labels.length;
+                ctx.textAlign = 'center';
+                const xStepWidth = graphWidth / (xCount - 1 || 1);
+
+                for (let i = 0; i < xCount; i++) {
+                    const x = padding.left + i * xStepWidth;
+                    ctx.fillText(gData.labels[i], x, height - padding.bottom + 18);
+                }
+
+                // Draw Series Lines
+                gData.series.forEach((s, sIdx) => {
+                    ctx.beginPath();
+                    ctx.strokeStyle = s.color;
+                    ctx.lineWidth = 2;
+                    s.values.forEach((val, i) => {
+                        const x = padding.left + i * xStepWidth;
+                        const y = padding.top + graphHeight - val * graphHeight;
+                        if (i === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    });
+                    ctx.stroke();
+
+                    // Dots
+                    s.values.forEach((val, i) => {
+                        const x = padding.left + i * xStepWidth;
+                        const y = padding.top + graphHeight - val * graphHeight;
+                        ctx.beginPath();
+                        ctx.arc(x, y, 3, 0, Math.PI * 2);
+                        ctx.fillStyle = s.color;
+                        ctx.fill();
+                    });
+
+                    // Mini Legend
+                    const legX = padding.left + (sIdx * 60);
+                    ctx.fillStyle = s.color;
+                    ctx.fillRect(legX, height - 12, 8, 8);
+                    ctx.fillStyle = '#475569';
+                    ctx.font = '9px Inter, sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.fillText(s.name, legX + 11, height - 5);
+                });
+            }
+        }
+
+        function loadPracticePrompt() {
+            const select = document.getElementById('practice-graph-select');
+            const prompt = practicePrompts[select.value];
+            document.getElementById('practice-prompt-title').innerText = prompt.title;
+            document.getElementById('practice-prompt-desc').innerText = prompt.desc;
+            
+            const badge = document.getElementById('practice-chart-type-badge');
+            if (badge) {
+                badge.innerText = prompt.type === 'line' ? 'Line Chart (Age Curve)' : (prompt.type === 'bar_stacked' ? 'Stacked Bar Chart (Population)' : 'Multi-Line Chart (Activity vs Time)');
+            }
+
+            const hintsDiv = document.getElementById('practice-hints');
+            hintsDiv.innerHTML = '<span class="text-xs font-bold text-slate-500 self-center mr-1">Hints:</span>';
+            prompt.hints.forEach(hint => {
+                const hintBadge = document.createElement('span');
+                hintBadge.className = "bg-indigo-50 text-indigo-700 text-xs px-2.5 py-1 rounded-md font-mono border border-indigo-100";
+                hintBadge.innerText = hint;
+                hintsDiv.appendChild(hintBadge);
+            });
+
+            // Render vector diagram for selected prompt
+            setTimeout(() => renderPracticeCanvas(prompt), 50);
+        }
+
+        // Handle window resize for practice graph canvas responsiveness
+        window.addEventListener('resize', () => {
+            if (samples[currentSampleIndex]) {
+                renderGraphCanvas(samples[currentSampleIndex].data);
+            }
+            const select = document.getElementById('practice-graph-select');
+            if (select && practicePrompts[select.value]) {
+                renderPracticeCanvas(practicePrompts[select.value]);
+            }
+        });
+
+        function updateWordCount() {
+            const text = document.getElementById('essay-textarea').value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            const chars = text.length;
+            document.getElementById('word-count').innerText = words;
+            document.getElementById('char-count').innerText = chars;
+        }
+
+        function insertPhrase(phrase) {
+            const textarea = document.getElementById('essay-textarea');
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const text = textarea.value;
+            textarea.value = text.substring(0, start) + phrase + text.substring(end);
+            textarea.selectionStart = textarea.selectionEnd = start + phrase.length;
+            textarea.focus();
+            updateWordCount();
+        }
+
+        function clearEssay() {
+            document.getElementById('essay-textarea').value = '';
+            updateWordCount();
+            document.getElementById('analysis-report-container').classList.add('hidden');
+        }
+
+        function analyzeEssay() {
+            const text = document.getElementById('essay-textarea').value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+            const textLower = text.toLowerCase();
+
+            if (words < 15) {
+                showModal("Warning", currentLang === 'ja' ? "もう少し長めの英文エッセイを入力してください（15単語以上推奨）。" : "Please write a bit more of your essay (at least 15 words recommended).");
+                return;
+            }
+
+            // Get selected graph prompt context
+            const select = document.getElementById('practice-graph-select');
+            const promptIdx = parseInt(select.value);
+            const prompt = practicePrompts[promptIdx];
+
+            // Content-aware Graph Criteria Evaluation
+            let score = 50; // Base score
+            let graphSpecificChecks = [];
+            let adviceItems = [];
+
+            // General Structural Analysis
+            const hasIntro = textLower.includes('show') || textLower.includes('depict') || textLower.includes('graph') || textLower.includes('illustrate') || textLower.includes('express');
+            const hasTrendVerbs = textLower.includes('increase') || textLower.includes('decrease') || textLower.includes('drop') || textLower.includes('fall') || textLower.includes('rise') || textLower.includes('remain') || textLower.includes('decline') || textLower.includes('grow');
+            const hasConclusion = textLower.includes('sum up') || textLower.includes('overall') || textLower.includes('conclusion') || textLower.includes('in short');
+
+            if (hasIntro) score += 10;
+            if (hasTrendVerbs) score += 10;
+            if (hasConclusion) score += 10;
+            if (words >= 40) score += 5;
+            if (words >= 70) score += 5;
+
+            // Deep Graph-Specific Content Verification
+            if (promptIdx === 0) {
+                // Graph 1: Age vs Language Learning Ability (Kuhl, 2010)
+                const mentionsAge = textLower.includes('age') || textLower.includes('child') || textLower.includes('adult') || textLower.includes('native') || textLower.includes('year');
+                const mentionsAbility = textLower.includes('ability') || textLower.includes('learning') || textLower.includes('acquisition') || textLower.includes('capacity');
+                const mentionsDecline = textLower.includes('drop') || textLower.includes('decline') || textLower.includes('fall') || textLower.includes('decrease') || textLower.includes('lower');
+                const mentionsHighStability = textLower.includes('high') || textLower.includes('stable') || textLower.includes('peak') || textLower.includes('3-7') || textLower.includes('early');
+
+                if (mentionsAge && mentionsAbility) { score += 5; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '年齢と言語習得能力（Age & Learning Ability）の対象変数が適切に記述されています。' : 'Correctly identified the relationship between Age and Learning Ability.' }); }
+                else { graphSpecificChecks.push({ pass: false, text: currentLang === 'ja' ? '対象変数（年齢 / Age と 習得能力 / Language Ability）を明記しましょう。' : 'Be sure to explicitly mention Age and Language Learning Ability.' }); }
+
+                if (mentionsHighStability) { score += 5; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '幼少期（3〜7歳）の高い能力推移に言及できています。' : 'Noted the high/stable level of language learning ability in early childhood.' }); }
+                else { adviceItems.push(currentLang === 'ja' ? '「3-7歳までは高水準で一定（remained high from 3 to 7 years old）」という重要な特筆点を入れましょう。' : 'Mention that ability remains high during early childhood (ages 3–7).'); }
+
+                if (mentionsDecline) { score += 5; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '加齢に伴う能力の低下・減少傾向を捉えられています。' : 'Captured the decline in learning ability as age increases.' }); }
+                else { adviceItems.push(currentLang === 'ja' ? '「8歳以降急激に低下する（decreases significantly after age 8）」という減少傾向を表現しましょう。' : 'Include verbs showing decline after age 8 (e.g., "drops significantly").'); }
+
+            } else if (promptIdx === 1) {
+                // Graph 2: Population Distribution in Japan (1898-1995)
+                const mentionsPopulation = textLower.includes('population') || textLower.includes('people') || textLower.includes('density');
+                const mentionsUrban = textLower.includes('urban') || textLower.includes('city') || textLower.includes('share') || textLower.includes('ratio') || textLower.includes('percentage');
+                const mentionsYears = textLower.includes('1898') || textLower.includes('1995') || textLower.includes('period') || textLower.includes('century');
+                const mentionsGrowth = textLower.includes('increase') || textLower.includes('grow') || textLower.includes('rise') || textLower.includes('expand') || textLower.includes('upward');
+
+                if (mentionsPopulation && mentionsUrban) { score += 10; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '総人口（Total Population）と都市人口比率（Urban Population Share）の両方に言及できています。' : 'Accurately discussed both Total Population and Urban Population share.' }); }
+                else { graphSpecificChecks.push({ pass: false, text: currentLang === 'ja' ? '単なる「人口」だけでなく「都市部人口割合（urban population share）」の比較を入れましょう。' : 'Make sure to contrast Total Population with Urban Population share (%).' }); }
+
+                if (mentionsGrowth) { score += 5; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '1898〜1995年の持続的な増加傾向が正しく分析されています。' : 'Correctly described the continuous growth trend between 1898 and 1995.' }); }
+
+            } else if (promptIdx === 2) {
+                // Graph 3: Ethylene Glycol Concentration & Subtilisin Activity
+                const mentionsEnzyme = textLower.includes('activity') || textLower.includes('subtilisin') || textLower.includes('enzyme') || textLower.includes('stability');
+                const mentionsConcentration = textLower.includes('concentration') || textLower.includes('ethylene glycol') || textLower.includes('eg') || textLower.includes('%');
+                const mentionsTime = textLower.includes('days') || textLower.includes('time') || textLower.includes('period') || textLower.includes('28');
+
+                if (mentionsEnzyme && mentionsConcentration) { score += 10; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? 'エチレングリコール濃度（EG %）と酵素活性（Activity）の関係を正確に把握できています。' : 'Correctly stated the interaction between Ethylene Glycol concentration and Subtilisin Activity.' }); }
+                else { graphSpecificChecks.push({ pass: false, text: currentLang === 'ja' ? '「エチレングリコール濃度（Ethylene Glycol concentration）」と「活性（Activity）」の用語を含めましょう。' : 'Specify Ethylene Glycol Concentration (%) and Subtilisin Activity.' }); }
+
+                if (mentionsTime) { score += 5; graphSpecificChecks.push({ pass: true, text: currentLang === 'ja' ? '28日間の経過時間（Time in days）に基づく変化が記述されています。' : 'Included time duration (over 28 days) in your explanation.' }); }
+                else { adviceItems.push(currentLang === 'ja' ? '「28日間にわたる時間経過（over a 28-day period）」という条件を明記すると精度が上がります。' : 'Specify the timeframe ("over a 28-day period") for better precision.'); }
+            }
+
+            // Cap maximum score at 98
+            if (score > 98) score = 98;
+
+            // Render Results to UI
+            document.getElementById('report-score').innerText = score;
+            document.getElementById('report-words').innerText = words;
+            document.getElementById('report-timestamp').innerText = "Generated on: " + new Date().toLocaleDateString();
+
+            const structureCount = (hasIntro ? 1 : 0) + (hasTrendVerbs ? 1 : 0) + (hasConclusion ? 1 : 0) + (graphSpecificChecks.filter(c => c.pass).length > 0 ? 1 : 0);
+            document.getElementById('report-structure-status').innerText = `${structureCount}/4 Steps Included`;
+
+            const structureUl = document.getElementById('report-structure-feedback');
+            let feedbackHTML = `
+                <li class="flex items-start space-x-2"><i class="fa-solid ${hasIntro ? 'fa-check text-emerald-600 mt-0.5' : 'fa-triangle-exclamation text-amber-500 mt-0.5'}"></i><span><strong>Step 1 (Introduction):</strong> ${hasIntro ? (currentLang === 'ja' ? 'グラフ紹介表現が含まれています。' : 'Graph introduction phrase detected.') : (currentLang === 'ja' ? '「The given graph shows...」等でグラフの種類と対象を冒頭に示しましょう。' : 'Start with a formal intro phrase like "The given graph illustrates...".')}</span></li>
+                <li class="flex items-start space-x-2"><i class="fa-solid ${hasTrendVerbs ? 'fa-check text-emerald-600 mt-0.5' : 'fa-triangle-exclamation text-amber-500 mt-0.5'}"></i><span><strong>Step 2 & 3 (Data & Trends):</strong> ${hasTrendVerbs ? (currentLang === 'ja' ? '変動や推移を表す動詞が適切に使われています。' : 'Trend verbs and movement descriptors detected.') : (currentLang === 'ja' ? '「increase, decrease, drop, remain constant」等の推移動詞を追加しましょう。' : 'Use specific trend verbs (increase, drop, remain stable).')}</span></li>
+                <li class="flex items-start space-x-2"><i class="fa-solid ${hasConclusion ? 'fa-check text-emerald-600 mt-0.5' : 'fa-triangle-exclamation text-amber-500 mt-0.5'}"></i><span><strong>Step 4 (Conclusion):</strong> ${hasConclusion ? (currentLang === 'ja' ? '要約・結論フレーズが含まれています。' : 'Summary/conclusion phrase detected.') : (currentLang === 'ja' ? '「To sum up...」や「Overall...」を用いて最後に要約を述べましょう。' : 'Conclude your essay using "To sum up," or "Overall,".')}</span></li>
+            `;
+
+            // Append Graph-Specific Checks
+            graphSpecificChecks.forEach(item => {
+                feedbackHTML += `
+                    <li class="flex items-start space-x-2"><i class="fa-solid ${item.pass ? 'fa-check text-emerald-600 mt-0.5' : 'fa-triangle-exclamation text-amber-500 mt-0.5'}"></i><span><strong>Graph Data Fit:</strong> ${item.text}</span></li>
+                `;
+            });
+            structureUl.innerHTML = feedbackHTML;
+
+            // Generate Constructive Advice Text
+            let adviceText = "";
+            if (currentLang === 'ja') {
+                adviceText = `【${prompt.title} に対する個別アドバイス】\n`;
+                if (adviceItems.length > 0) {
+                    adviceText += adviceItems.join(' ') + "\n";
+                }
+                adviceText += `数値の変化を説明する際は、副詞（rapidly, steadily, dramatically）や前置詞（from A to B, by ...%）を組み合わせることで、グラフの特徴をより正確に学術的英文として表現できるようになります。`;
+            } else {
+                adviceText = `【Targeted Advice for: ${prompt.title}】\n`;
+                if (adviceItems.length > 0) {
+                    adviceText += adviceItems.join(' ') + "\n";
+                }
+                adviceText += `To elevate your scientific report writing, combine trend verbs with descriptive adverbs (rapidly, steadily, dramatically) and precise prepositions (from A to B, by X%).`;
+            }
+
+            document.getElementById('report-advice-text').innerText = adviceText;
+
+            // Display Report Section with animation scroll
+            document.getElementById('analysis-report-container').classList.remove('hidden');
+            document.getElementById('analysis-report-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveReportAsPDF() {
+            window.print();
+        }
+
+        // --- Quiz Logic ---
+        const quizQuestions = [
+            {
+                q: "グラフや表が説明文とセットになっているものを英語で何と呼びますか？",
+                options: ["Figure", "Picture", "Drawing", "Sketch"],
+                answer: 0
+            },
+            {
+                q: "「急速に増加する」を表す最も適切な動詞＋副詞の組み合わせはどれですか？",
+                options: ["decrease slowly", "increase rapidly", "remain stable", "drop slightly"],
+                answer: 1
+            },
+            {
+                q: "グラフ説明の冒頭（Step 1）で「このグラフは〜を示している」と言うときの定番フレーズは？",
+                options: ["shows / depicts", "talks about", "draws a line", "explains word"],
+                answer: 0
+            },
+            {
+                q: "「一定である、変化しない」を意味する英語表現はどれですか？",
+                options: ["reach one's peak", "remain constant / stable", "fluctuate wildly", "drop sharply"],
+                answer: 1
+            },
+            {
+                q: "文章の最後に結論を述べる際に使用される定番の接続表現は？",
+                options: ["In addition", "To sum up / Overall", "For example", "However"],
+                answer: 1
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function loadQuizQuestion() {
+            if (currentQuizIndex >= quizQuestions.length) {
+                document.getElementById('quiz-card').classList.add('hidden');
+                document.getElementById('quiz-complete').classList.remove('hidden');
+                document.getElementById('quiz-final-score').innerText = `Your score: ${quizScore} / ${quizQuestions.length}`;
+                return;
+            }
+
+            const q = quizQuestions[currentQuizIndex];
+            document.getElementById('quiz-progress').innerText = `Question ${currentQuizIndex + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-score-tracker').innerText = `Score: ${quizScore}`;
+            document.getElementById('quiz-question-text').innerText = q.q;
+
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 font-medium text-slate-800 transition-all shadow-sm";
+                btn.innerText = opt;
+                btn.onclick = () => selectQuizAnswer(idx, q.answer);
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizAnswer(selected, correct) {
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden');
+            
+            const options = document.getElementById('quiz-options').children;
+            for (let i = 0; i < options.length; i++) {
+                options[i].disabled = true;
+                if (i === correct) {
+                    options[i].className = "w-full text-left p-4 rounded-xl border border-emerald-300 bg-emerald-50 font-bold text-emerald-800 transition-all shadow-sm";
+                } else if (i === selected) {
+                    options[i].className = "w-full text-left p-4 rounded-xl border border-rose-300 bg-rose-50 font-medium text-rose-800 transition-all shadow-sm";
+                }
+            }
+
+            if (selected === correct) {
+                quizScore++;
+                feedback.className = "p-4 rounded-xl text-center text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
+                feedback.innerText = "正解です！(Correct!)";
+            } else {
+                feedback.className = "p-4 rounded-xl text-center text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200";
+                feedback.innerText = "不正解です。(Incorrect)";
+            }
+
+            document.getElementById('quiz-score-tracker').innerText = `Score: ${quizScore}`;
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIndex++;
+            loadQuizQuestion();
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-complete').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+            loadQuizQuestion();
+        }
+
+        // --- Modal Utility ---
+        function showModal(title, message) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            document.getElementById('modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+        }
+
+        // --- Initialize on Window Load ---
+        window.onload = function() {
+            renderVocabTable();
+            renderSample(0);
+            loadPracticePrompt();
+            loadQuizQuestion();
+            updateWordCount();
+        };
+    </script>
+</body>
+</html>
